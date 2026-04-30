@@ -1,0 +1,96 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiBMICalculatorApp.MainPage"
+             Title="BMI Calculator"
+             BackgroundColor="#EEF2FF">
+
+    <ScrollView>
+        <Grid Padding="20" RowSpacing="16" ColumnSpacing="12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <VerticalStackLayout Grid.Row="0" Grid.ColumnSpan="2" Spacing="4">
+                <Label Text="BMI Calculator" FontSize="30" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#1E1B4B" />
+                <Label Text="Select gender, adjust sliders, and calculate your BMI." FontSize="14" HorizontalOptions="Center" TextColor="#475569" />
+            </VerticalStackLayout>
+
+            <Border x:Name="MaleBorder" Grid.Row="1" Grid.Column="0" Stroke="#4F46E5" StrokeThickness="3" BackgroundColor="White" Padding="12" StrokeShape="RoundRectangle 20">
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Image Source="male.svg" HeightRequest="90" WidthRequest="90">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnMaleTapped" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Label Text="Male" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#1E1B4B" />
+                </VerticalStackLayout>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnMaleTapped" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Border x:Name="FemaleBorder" Grid.Row="1" Grid.Column="1" Stroke="#CBD5E1" StrokeThickness="2" BackgroundColor="White" Padding="12" StrokeShape="RoundRectangle 20" Opacity="0.65">
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Image Source="female.svg" HeightRequest="90" WidthRequest="90">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFemaleTapped" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Label Text="Female" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#1E1B4B" />
+                </VerticalStackLayout>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnFemaleTapped" />
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Border Grid.Row="2" Grid.ColumnSpan="2" BackgroundColor="White" Padding="18" StrokeShape="RoundRectangle 20" Stroke="#E2E8F0">
+                <Grid RowSpacing="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Label Grid.Row="0" x:Name="WeightLabel" Text="Weight: 90 lbs" FontAttributes="Bold" FontSize="18" TextColor="#1E1B4B" />
+                    <Slider Grid.Row="1" x:Name="WeightSlider" Minimum="0" Maximum="300" Value="90" ValueChanged="OnSliderChanged" />
+                    <Label Grid.Row="2" Text="Range: 0 - 300 pounds" FontSize="12" TextColor="#64748B" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="3" Grid.ColumnSpan="2" BackgroundColor="White" Padding="18" StrokeShape="RoundRectangle 20" Stroke="#E2E8F0">
+                <Grid RowSpacing="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Label Grid.Row="0" x:Name="HeightLabel" Text="Height: 50 inches" FontAttributes="Bold" FontSize="18" TextColor="#1E1B4B" />
+                    <Slider Grid.Row="1" x:Name="HeightSlider" Minimum="0" Maximum="100" Value="50" ValueChanged="OnSliderChanged" />
+                    <Label Grid.Row="2" Text="Range: 0 - 100 inches" FontSize="12" TextColor="#64748B" />
+                </Grid>
+            </Border>
+
+            <Button Grid.Row="4" Grid.ColumnSpan="2" Text="Calculate BMI" Clicked="OnCalculateClicked" BackgroundColor="#4F46E5" TextColor="White" FontAttributes="Bold" CornerRadius="16" HeightRequest="52" />
+
+            <Border Grid.Row="5" Grid.ColumnSpan="2" BackgroundColor="White" Padding="18" StrokeShape="RoundRectangle 20" Stroke="#E2E8F0">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Results" FontSize="22" FontAttributes="Bold" TextColor="#1E1B4B" />
+                    <Label x:Name="BmiResultLabel" Text="BMI: --" FontSize="26" FontAttributes="Bold" TextColor="#4F46E5" />
+                    <Label x:Name="StatusLabel" Text="Status: Select values and calculate." FontSize="18" TextColor="#334155" />
+                    <Label x:Name="RecommendationLabel" Text="Recommendation: Your personalized recommendation will appear here." FontSize="15" TextColor="#475569" LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Grid.Row="6" Grid.ColumnSpan="2" Text="Formula: BMI = (weight in pounds / height in inches²) × 703" FontSize="12" HorizontalOptions="Center" TextColor="#64748B" />
+        </Grid>
+    </ScrollView>
+</ContentPage>
